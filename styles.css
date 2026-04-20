@@ -1,0 +1,309 @@
+/* ========================== 
+🎨 VARIABLES
+========================== */
+:root {
+  --color-primario: #2563eb; /* azul */
+  --color-secundario: #f97316; /* naranja */
+  --color-fondo: #f8fafc; /* blanco suave */
+  --color-texto: #0f172a; /* negro */
+  --color-blanco: #ffffff;
+  --color-gris: #64748b;
+  --color-exito: #16a34a;
+
+  --sombra: 0px 10px 25px rgba(0,0,0,0.08);
+  --curva: 14px;
+}
+
+/* ==========================
+🌍 GLOBAL
+========================== */
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* ==========================
+🔝 NAVBAR
+========================== */
+.navbar {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 15px 8%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--sombra);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h1 {
+  color: var(--color-secundario);
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: var(--color-secundario);
+}
+
+/* ==========================
+🏠 HERO
+========================== */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(180deg, #ffffff, #e0f2fe);
+}
+
+.hero h2 {
+  font-size: 3rem;
+}
+
+.btn-primary {
+  background: var(--color-primario);
+  color: white;
+  padding: 15px 35px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+  transform: scale(1.05);
+}
+
+/* ==========================
+📦 SECCIONES
+========================== */
+.section {
+  padding: 80px 8%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.bg-light {
+  background: #ffffff;
+}
+
+/* ==========================
+🔍 BUSCADOR
+========================== */
+.buscador-container {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#busqueda {
+  width: 100%;
+  max-width: 500px;
+  padding: 14px;
+  border-radius: 50px;
+  border: 2px solid #cbd5f5;
+}
+
+#busqueda:focus {
+  border-color: var(--color-primario);
+  outline: none;
+}
+
+/* ==========================
+🎛️ FILTROS
+========================== */
+.filtros {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.btn-filtro {
+  padding: 10px 20px;
+  border: 2px solid #e2e8f0;
+  background: white;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-filtro:hover,
+.btn-filtro.active {
+  background: var(--color-secundario);
+  color: white;
+}
+
+/* ==========================
+🛍️ PRODUCTOS
+========================== */
+.catalogo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.producto {
+  background: white;
+  padding: 25px;
+  border-radius: var(--curva);
+  box-shadow: var(--sombra);
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+
+  transition: 0.3s;
+}
+
+.producto:hover {
+  transform: translateY(-8px);
+}
+
+/* 💰 PRECIO */
+.precio {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-secundario);
+  text-align: center;
+  background: #fff7ed;
+  padding: 8px 15px;
+  border-radius: 10px;
+  display: inline-block;
+  margin: 10px auto;
+}
+
+/* BOTÓN AGREGAR */
+.btn-agregar {
+  margin-top: auto;
+  padding: 12px;
+  border: none;
+  background: var(--color-secundario);
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-agregar:hover {
+  background: #ea580c;
+}
+
+/* ==========================
+🛒 CARRITO
+========================== */
+.carrito-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.carrito-card {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  padding: 25px;
+  border-radius: var(--curva);
+  box-shadow: var(--sombra);
+}
+
+.carrito-lista {
+  list-style: none;
+  padding: 0;
+}
+
+.carrito-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.total-container {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.btn-checkout {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background: var(--color-primario);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ==========================
+💳 PAGO
+========================== */
+.metodo-pago-container {
+  margin-bottom: 15px;
+}
+
+#metodo-pago {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* ==========================
+📜 HISTORIAL
+========================== */
+.historico-container {
+  max-width: 800px;
+  margin: auto;
+}
+
+footer a:hover {
+    color: #d97706 !important;
+    text-decoration: underline !important;
+}
+
+/* ==========================
+📱 RESPONSIVE
+========================== */
+@media (max-width: 768px) {
+  .navbar ul {
+    display: none;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+
+  .catalogo-grid {
+    grid-template-columns: 1fr;
+  }
+}

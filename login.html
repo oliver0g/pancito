@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PanCito Admin</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fef3c7; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 350px; text-align: center; }
+        h2 { color: #d97706; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #d97706; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; transition: background 0.3s; }
+        button:hover { background-color: #b45309; }
+        #mensaje { color: #ef4444; font-size: 14px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>🍞 PanCito Admin</h2>
+        <p>Ingresa tus credenciales</p>
+        <input type="email" id="email" placeholder="Correo (admin@pancito.com)">
+        <input type="password" id="password" placeholder="Contraseña">
+        <button id="btn-entrar">Entrar al Panel</button>
+        <div id="mensaje"></div>
+    </div>
+
+    <script type="module">
+        import { supabase } from './app.js';
+
+        document.getElementById('btn-entrar').onclick = async () => {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const mensajeDiv = document.getElementById('mensaje');
+
+            if (!email || !password) {
+                mensajeDiv.innerText = "Por favor, llena ambos campos.";
+                return;
+            }
+
+            // Buscamos al usuario en la tabla de Supabase que creamos antes
+            const { data, error } = await supabase
+                .from('usuarios')
+                .select('*')
+                .eq('email', email)
+                .eq('password', password)
+                .eq('activo', true) // Solo permite entrar si no tiene baja lógica
+                .single();
+
+            if (data) {
+                // GUARDAMOS LA SESIÓN EN EL NAVEGADOR
+                localStorage.setItem('usuario_pancito', JSON.stringify(data));
+                
+                // Redirección inmediata según el rol
+                if (data.rol === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            } else {
+                mensajeDiv.innerText = "Acceso incorrecto o cuenta desactivada.";
+            }
+        };
+    </script>
+</body>
+</html>

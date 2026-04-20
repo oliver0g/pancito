@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PanCito | Panadería Artesanal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1>🍞 PanCito</h1>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#carrito">Mi Pedido</a></li>
+                <li><a href="#historico">Historial</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="inicio" class="hero">
+        <div class="hero-content">
+            <h2>Bienvenido a PanCito</h2>
+            <p>Panadería artesanal en Ecatepec. Horneamos con amor y tradición todos los días.</p>
+            <a href="#catalogo" class="btn-primary">Explorar catálogo</a>
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main>
+
+        <!-- CATÁLOGO -->
+        <section id="catalogo" class="section">
+            <h2 class="section-title">Nuestros Productos</h2>
+
+            <!-- BUSCADOR -->
+            <div class="buscador-container">
+                <input type="text" id="busqueda" placeholder="🔍 ¿Qué pan se te antoja hoy?">
+            </div>
+
+            <!-- FILTROS -->
+            <div class="categorias-container">
+                <div class="filtros" id="filtros-categoria">
+                    <button data-cat="todos" class="btn-filtro active">Todos</button>
+                    <button data-cat="tradicional" class="btn-filtro">Tradicional</button>
+                    <button data-cat="dulce" class="btn-filtro">Pan dulce</button>
+                    <button data-cat="especial" class="btn-filtro">Especialidades</button>
+                    <button data-cat="postres" class="btn-filtro">Postres</button>
+                    <button data-cat="empanadas" class="btn-filtro">Empanadas</button>
+                </div>
+            </div>
+
+            <!-- PRODUCTOS (SE LLENAN CON JS) -->
+            <div class="catalogo-grid" id="contenedor-productos">
+                <div class="loading">
+                    <p>🔥 Calentando el horno...</p>
+                </div>
+            </div>
+
+            <!-- 🔥 EJEMPLO DE PRODUCTO (PARA REFERENCIA) -->
+            <!--
+            <div class="producto">
+                <h3>Concha</h3>
+                <p class="descripcion">Pan dulce tradicional esponjoso</p>
+                <span class="precio">$15</span>
+                <button class="btn-agregar">Agregar</button>
+            </div>
+            -->
+
+        </section>
+
+        <!-- CARRITO -->
+        <section id="carrito" class="section bg-light">
+            <h2 class="section-title">🛒 Tu Cesta</h2>
+
+            <div class="carrito-wrapper">
+                <div class="carrito-card">
+
+                    <ul id="lista-carrito" class="carrito-lista">
+                        <p class="empty-msg">Tu cesta está vacía.</p>
+                    </ul>
+
+                    <div class="carrito-footer">
+
+                        <!-- MÉTODO DE PAGO -->
+                        <div class="metodo-pago-container">
+                            <label for="metodo-pago">
+                                💳 Selecciona tu método de pago:
+                            </label>
+                            <select id="metodo-pago">
+                                <option value="efectivo">💵 Efectivo (Pago al recibir)</option>
+                                <option value="transferencia">📱 Transferencia</option>
+                            </select>
+                        </div>
+
+                        <!-- TOTAL -->
+                        <div class="total-container">
+                            <span>Total a pagar:</span>
+                            <span class="total-amount">$<span id="total">0.00</span></span>
+                        </div>
+
+                        <button id="btn-finalizar-compra" class="btn-checkout">
+                            Finalizar Compra
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISTORIAL -->
+        <section id="historico" class="section">
+            <h2 class="section-title">📜 Gestión de Pedidos y Fases</h2>
+
+            <p class="info-text">
+                Aquí puedes ver el historial y simular el cambio de estado a <b>"Enviado"</b>.
+            </p>
+
+            <div class="historico-wrapper">
+                <div id="lista-historico" class="historico-container">
+                    <p class="loading-msg">Consultando pedidos...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 PanCito - Tradición harinera en Ecatepec ❤️</p>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script type="module" src="script.js"></script>
+
+<footer style="background-color: #2d2d2d; color: #f9f9f9; padding: 40px 20px; margin-top: 50px; font-family: sans-serif;">
+    <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+        
+        <div>
+            <h3 style="color: #d97706; margin-bottom: 15px;">🍞 ¿Quiénes Somos?</h3>
+            <p style="font-size: 0.9rem; line-height: 1.6; color: #ccc;">
+                En <strong>PanCito</strong>, horneamos tradición en cada pieza. Nacimos en Ecatepec con el sueño de llevar el aroma del pan recién hecho directamente a tu puerta, usando ingredientes locales y recetas artesanales.
+            </p>
+        </div>
+
+        <div id="contacto">
+            <h3 style="color: #d97706; margin-bottom: 15px;">📞 Contacto</h3>
+            <ul style="list-style: none; padding: 0; font-size: 0.9rem; color: #ccc;">
+                <li style="margin-bottom: 10px;">📍 Av. Central, Ecatepec de Morelos</li>
+                <li style="margin-bottom: 10px;">📧 pedidos@pancito.com</li>
+                <li style="margin-bottom: 10px;">📱 WhatsApp: 55-1234-5678</li>
+            </ul>
+        </div>
+
+<div>
+    <h3 style="color: #d97706; margin-bottom: 15px;">⚖️ Legal</h3>
+    <nav style="display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem;">
+        <a href="javascript:void(0)" onclick="alert('Tu privacidad es importante. En PanCito solo usamos tu correo para gestionar el pedido.')" style="color: #ccc; text-decoration: none;">Política de Privacidad</a>
+        
+        <a href="javascript:void(0)" onclick="alert('Al comprar en PanCito aceptas que los productos son artesanales y pueden variar ligeramente en tamaño.')" style="color: #ccc; text-decoration: none;">Términos y Condiciones</a>
+        
+        <a href="javascript:void(0)" onclick="alert('Política de Devolución: Por ser productos perecederos, solo se aceptan cambios si el pan llega dañado en el momento de la entrega.')" style="color: #ccc; text-decoration: none;">Política de Devolución</a>
+    </nav>
+</div>
+
+        <div>
+            <h3 style="color: #d97706; margin-bottom: 15px;">ℹ️ Aclaraciones</h3>
+            <p style="font-size: 0.85rem; color: #bbb; line-height: 1.4;">
+                * Los pedidos tardan entre 30 y 60 min.<br>
+                * Solo aceptamos devoluciones si el producto llega dañado en el transporte.<br>
+                * Zonas de entrega limitadas a Ecatepec Centro y alrededores.
+            </p>
+        </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; border-top: 1px solid #444; padding-top: 20px; font-size: 0.8rem; color: #888;">
+        &copy; 2026 PanCito - Sabor artesanal en cada bocado.
+    </div>
+</footer>
+
+</body>
+</html>

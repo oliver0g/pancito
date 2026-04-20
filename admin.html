@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - PanCito</title>
+    <link rel="stylesheet" href="styles.css"> <style>
+        body { font-family: sans-serif; background: #f4f4f9; padding: 20px; }
+        .admin-container { max-width: 900px; margin: auto; }
+        .card-admin { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+        .full-width { grid-column: span 2; }
+        .btn-guardar { background: #d97706; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #fef3c7; }
+        .btn-borrar { background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <h1>🛠️ Administración de PanCito</h1>
+        <a href="index.html" style="text-decoration: none; color: #d97706;">⬅️ Volver a la tienda</a>
+
+        <hr>
+
+        <div class="card-admin">
+            <h3>🍞 Agregar Nuevo Pan al Horno</h3>
+            <div class="grid-form">
+                <input type="text" id="admin-nombre" placeholder="Nombre del Pan (ej: Oreja)">
+                <input type="number" id="admin-precio" placeholder="Precio ($)">
+                <input type="text" id="admin-categoria" placeholder="Categoría (Dulce, Salado, Repostería)">
+                <input type="text" id="admin-url" placeholder="URL de la imagen (Supabase Storage)">
+                <textarea id="admin-descripcion" class="full-width" placeholder="Descripción breve del pan..."></textarea>
+                <button id="btn-guardar-producto" class="btn-guardar full-width">🚀 Subir Producto</button>
+            </div>
+        </div>
+
+        <div class="card-admin">
+            <h3>📋 Inventario Actual</h3>
+            <table id="tabla-inventario">
+                <thead>
+                    <tr>
+                        <th>Pan</th>
+                        <th>Precio</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-tabla">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
